@@ -1,0 +1,39 @@
+# Grade calculator function
+def calculate_grade(marks):
+    if marks >= 90:
+        return "A", "Excellent performance!"
+    elif marks >= 80:
+        return "B", "Very good, keep it up!"
+    elif marks >= 70:
+        return "C", "Good effort, but room for improvement."
+    elif marks >= 60:
+        return "D", "Needs more practice."
+    else:
+        return "F", "Poor performance. Work harder!"
+
+# List to store student results
+student_results = []
+
+# Input loop
+while True:
+    name = input("Enter student name (or type 'exit' to finish): ")
+    if name.lower() == 'exit':
+        break
+
+    try:
+        marks = float(input(f"Enter marks for {name}: "))
+        grade, comment = calculate_grade(marks)
+        student_results.append({
+            "Name": name,
+            "Marks": marks,
+            "Grade": grade,
+            "Comment": comment
+        })
+        print(f"Grade: {grade} | Comment: {comment}\n")
+    except ValueError:
+        print("Invalid input. Please enter numeric marks.\n")
+
+# Final output
+print("\n📋 Final Student Results:")
+for student in student_results:
+    print(f"{student['Name']}: Marks = {student['Marks']}, Grade = {student['Grade']}, Comment = {student['Comment']}")
